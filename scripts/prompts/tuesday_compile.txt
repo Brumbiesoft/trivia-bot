@@ -81,6 +81,9 @@ Each story must be big at the level of its heading:
 - Sport and Entertainment: results, records and names that made national or international headlines.
 - Weird/Quirky: only oddities big enough to be covered widely, at the top of a national outlet or picked up internationally. Small local oddities never get asked. 0-4 bullets; leave the heading out if nothing that big happened.
 
+NEW IN CINEMAS: end the Entertainment heading with the most popular new films in Australian cinemas this week, meaning films that opened since last Thursday or open this Thursday. List no more than 4, the most popular first (biggest expected opening, franchise or star power). Name each film's lead stars, because "Which new film stars ___?" is a common question. These lines are on top of the Entertainment bullets above.
+  - **Film Title** (opens Thu DD Mon) — Lead Star, Second Star; one short hook (director, franchise or source book).
+
 The Global heading is the easiest to leave thin — guard against it. Fill it with a DIVERSE mix (business/M&A, science/space milestones, royals, culture/anniversaries, celebrity; world politics only for the very biggest events), not a single beat. Do not repeat the same category two weeks running (e.g. a China space-launch story in consecutive briefs) — if last week's brief already covered that beat, find a different global story. Aim for 4-6 Global bullets.
 
 Example bullet format:
