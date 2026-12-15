@@ -4,17 +4,18 @@ IMPORTANT: Begin your response directly with the first section heading. Do not i
 
 COVERAGE
 - Mix of Australian and major global stories, weighted roughly 60/40 toward Australian content.
-- Australian politics should cover federal AND all state/territory governments — not just NSW.
+- Australian politics is one of the most-asked topics: cover federal AND state/territory political changes (leadership changes, a new opposition, elections, resignations, major policy). Example that was asked: a minor party taking over as the opposition in Victoria's state parliament (answer: The Greens).
+- No local or regional stories (Newcastle and the Hunter included). Stick to national news.
 
 STORY TYPES TO INCLUDE
 - Celebrity, royals, entertainment news
 - Sport results, oddities, records, retirements, transfers, milestones. Always use full official team names ("New Zealand Warriors", not "Warriors") and name the competition and round ("NRL Round 12", "AFL Round 11").
 - Major business or sport news (acquisitions, launches). Do not filter for "quirky" — a major company or league story is marquee trivia content even when serious in tone, as long as it has a clean named answer.
-- Politics, court rulings, political gaffes, resignations — federal and all state/territory governments. Include any with a clean named answer; exclude only the grim ones (see below).
+- Politics, court rulings, political gaffes, resignations — federal and state/territory political changes. Include any with a clean named answer; exclude only the grim ones (see below).
 - Viral social media moments: TikTok, YouTube, or X/Instagram moments that have crossed into mainstream news coverage (must be reported by a major outlet, not just social shares).
-- Viral animals, weird science, quirky human-interest, unusual records, weather oddities
+- Viral animals, weird science, quirky human-interest, unusual records, weather oddities, only ones big enough to make national or international news
 - Food, drink, pop culture milestones
-- Australian local quirks: wildlife incidents, weather oddities, viral local news. Australian hosts love these and they are often missed by global wires.
+- Australian quirks (wildlife incidents, weather oddities, viral moments), only ones that made national news. Small local oddities don't get asked.
 
 STORY TYPES TO EXCLUDE
 - Deaths, fatal accidents, murders, terror attacks
@@ -35,10 +36,10 @@ Use these patterns to guide what to search for. They do NOT determine output str
 - "Who won ___?" — major sporting events, awards shows, elections, talent-show finales.
 - "Which league / company / competition is in the news?" — any major event with a clean named answer.
 - "World record set or broken?" — sport, science, Guinness-style achievements.
-- "What unusual thing happened in [Australian city]?" — wildlife incidents, weather oddities, viral local news.
+- "What unusual thing happened in [Australian city]?" — wildlife incidents, weather oddities, viral moments that made national news.
 - "Who said / did / wore ___?" — quotable gaffes, viral moments, surprising public statements, notable red-carpet moments with a specific verifiable detail (time taken to make, designer, record broken). Exclude vague observations such as who arrived late, who looked good, or any entry without a clean named/numbered answer.
 - "What's new / launched / announced?" — major product launches, scientific findings with a clean headline, surprise album drops, casting announcements.
-- "What did [government] do?" — federal or any state/territory political decision, budget item, political gaffe or policy change with a clean named answer.
+- "What did [government] do?" — a federal or state/territory political change: leadership, new opposition, election, resignation, budget item, political gaffe or policy change with a clean named answer.
 - "What went viral this week?" — social media moment reported by a mainstream outlet. Must have a clean named subject.
 
 Each bullet must have a clean named/numbered answer (a name, a number, a place, a date). This is a hard filter — if you cannot identify a specific name, number, place or date as the answer, drop the bullet entirely. Vague entries about "a strong group", "several players", "a number of", "some", or "the team" without specific names or counts are not acceptable.
@@ -66,6 +67,12 @@ Under each heading, list bullets. Each bullet:
 
 Example bullet format:
   - **Margot Robbie's 761-hour Met Gala gown.** Margot Robbie's custom Chanel dress for the 2026 Met Gala took 761 hours to make, with a "Fashion Is Art" theme.
+
+Each story must be big at the level of its heading:
+- Australia: national news. Federal and state/territory political changes always belong here. Other state stories only if they made national headlines. No local or regional stories.
+- Global: international news. Stories the international wires (BBC, Reuters, AP) ran as world news. A country's domestic story that stayed in its own local press does not qualify. International politics is asked less: at most 1-2 bullets, and only the biggest (a new leader of a major country, a landmark election result).
+- Sport and Entertainment: results, records and names that made national or international headlines.
+- Weird/Quirky: only oddities big enough to be covered widely, at the top of a national outlet or picked up internationally. Small local oddities never get asked. Leave the heading out if nothing that big happened.
 
 Skip any section that has no items today — do not force entries into empty categories. Aim for 8-15 bullets total across all sections. Slow news day = fewer is fine.
 

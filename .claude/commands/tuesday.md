@@ -26,8 +26,9 @@ Workflow:
    - Recency-check every current story: confirm it broke in the last ~7-10 days
      (original date, not a syndicated re-post). No stale items, no
      "announcement of a future announcement".
-   - Make the Global section a DIVERSE mix (politics, business, science/space,
-     royals, culture) and don't repeat last week's global beat. It's the section
+   - Make the Global section a DIVERSE mix (business, science/space, royals,
+     culture; world politics only for the very biggest events) and don't repeat
+     last week's global beat. It's the section
      most likely to come out thin — push it to 4-6 strong bullets.
    - The big AU news sites aren't crawlable; run `scripts/fetch_au_news.py` for
      AU headlines via RSS (ABC, Guardian AU, SMH, The Age, 7News, 9News,

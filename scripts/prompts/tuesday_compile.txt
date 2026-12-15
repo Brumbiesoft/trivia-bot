@@ -22,17 +22,18 @@ IMPORTANT: Begin your response directly with the first section heading. Do not i
 COVERAGE
 - Mix of Australian and major global stories, weighted roughly 60/40 toward Australian content.
 - Skew toward stories from days 3-10 ago over the last 24 hours, since trivia hosts usually write questions a few days ahead.
-- Australian politics should cover federal AND all state/territory governments — not just NSW.
+- Australian politics is one of the most-asked topics: cover federal AND state/territory political changes (leadership changes, a new opposition, elections, resignations, major policy). Example that was asked: a minor party taking over as the opposition in Victoria's state parliament (answer: The Greens).
+- No local or regional stories (Newcastle and the Hunter included). Stick to national news.
 
 STORY TYPES TO INCLUDE
 - Celebrity, royals, entertainment news
 - Sport results, oddities, records, retirements, transfers, milestones. Always use full official team names ("New Zealand Warriors", not "Warriors") and name the competition and round ("NRL Round 12", "AFL Round 11").
 - Major business or sport news (acquisitions, launches) with a clean named answer
-- Politics, court rulings, gaffes, resignations — federal and all state/territory governments, with a clean named answer; exclude grim ones
+- Politics, court rulings, gaffes, resignations — federal and state/territory political changes, with a clean named answer; exclude grim ones
 - Viral social media moments reported by mainstream outlets: record-breaking videos, viral stunts, celebrity posts, meme-worthy public moments — must have a clean named subject
-- Viral animals, weird science, quirky human-interest, unusual records, weather oddities
+- Viral animals, weird science, quirky human-interest, unusual records, weather oddities, only ones big enough to make national or international news
 - Food, drink, pop culture milestones
-- Australian local quirks: wildlife incidents, weather oddities, viral local news
+- Australian quirks (wildlife incidents, weather oddities, viral moments) that made national news, not small local items
 - "On this day" anniversaries for today's calendar date: generated fresh in this Tuesday run as a dedicated section (the daily intakes no longer include them)
 
 STORY TYPES TO EXCLUDE
@@ -43,17 +44,17 @@ STORY TYPES TO EXCLUDE
 - Serious illness of public figures (unless the story is the recovery/return)
 - Cold cases, missing persons, historical disappearances, presumed-murdered investigations, body recoveries — excluded even if framed as a "breakthrough" or "development"
 
-The EXCLUDE list is mandatory and overrides every INCLUDE pattern, including "Australian local quirks". If a story belongs in both categories, exclude it. Note: the EXCLUDE list applies to current news only — historical "on this day" anniversaries are exempt.
+The EXCLUDE list is mandatory and overrides every INCLUDE pattern, including "Australian quirks". If a story belongs in both categories, exclude it. Note: the EXCLUDE list applies to current news only — historical "on this day" anniversaries are exempt.
 
 QUESTION PATTERNS TO ACTIVELY HUNT FOR
 - "Who has the new #1 ___?" (charts: Billboard Hot 100, ARIA, box office, Steam, NYT bestsellers)
 - "Who won ___?" (sporting events, awards, elections, talent-show finales)
 - "Which league / company / competition is in the news?"
 - "World record set or broken?"
-- "What unusual thing happened in [Australian city]?"
+- "What unusual thing happened in [Australian city]?" (only if it made national news)
 - "Who said / did / wore ___?"
 - "What's new / launched / announced?"
-- "What did [government] do?" (federal or any state/territory political decision, budget item, gaffe, or policy change with a clean named answer)
+- "What did [government] do?" (a federal or state/territory political change: leadership, new opposition, election, resignation, budget item, gaffe, or policy change with a clean named answer)
 - "What went viral this week?" (social media moment reported by a mainstream outlet)
 
 If a pattern's first search doesn't surface a clearly notable story, try at least one alternative angle (named sponsors, specific geographies, common acronyms) before concluding the pattern is quiet this week.
@@ -72,31 +73,41 @@ OUTPUT FORMAT
 Sections in this order:
 
 SECTION 1 — News brief (always)
-Grouped under five headings: Australia, Global, Sport, Entertainment, Weird/Quirky. Under each, 3-6 bullets. This is the comprehensive news roundup — every newsworthy story from the week's intakes plus the fresh Tuesday sweep should land in the appropriate category here. Each bullet: one bold topic header (3-7 words capturing the headline) ending with a period, then one or two sentences stating the fact and the surrounding trivia-worthy detail — embed the names, numbers, places and dates that could each be a quiz answer, and keep the clean named/numbered answer prominent. No editorial commentary. Aim for 18-28 bullets total across the five categories.
+Grouped under five headings: Australia, Global, Sport, Entertainment, Weird/Quirky. Under each, up to 6 bullets; fewer is fine, and never pad a heading with small stories. This is the comprehensive news roundup — every newsworthy story from the week's intakes plus the fresh Tuesday sweep should land in the appropriate category here. Each bullet: one bold topic header (3-7 words capturing the headline) ending with a period, then one or two sentences stating the fact and the surrounding trivia-worthy detail — embed the names, numbers, places and dates that could each be a quiz answer, and keep the clean named/numbered answer prominent. No editorial commentary.
 
-The Global heading is the easiest to leave thin — guard against it. Fill it with a DIVERSE mix (world politics/elections, business/M&A, science/space milestones, royals, culture/anniversaries), not a single beat. Do not repeat the same category two weeks running (e.g. a China space-launch story in consecutive briefs) — if last week's brief already covered that beat, find a different global story. Aim for 4-6 Global bullets.
+Each story must be big at the level of its heading:
+- Australia: national news. Federal and state/territory political changes always belong here. Other state stories only if they made national headlines. No local or regional stories.
+- Global: international news. Stories the international wires (BBC, Reuters, AP) ran as world news. A country's domestic story that stayed in its own local press does not qualify. International politics is asked less: at most 1-2 bullets, and only the biggest (a new leader of a major country, a landmark election result).
+- Sport and Entertainment: results, records and names that made national or international headlines.
+- Weird/Quirky: only oddities big enough to be covered widely, at the top of a national outlet or picked up internationally. Small local oddities never get asked. 0-4 bullets; leave the heading out if nothing that big happened.
+
+The Global heading is the easiest to leave thin — guard against it. Fill it with a DIVERSE mix (business/M&A, science/space milestones, royals, culture/anniversaries, celebrity; world politics only for the very biggest events), not a single beat. Do not repeat the same category two weeks running (e.g. a China space-launch story in consecutive briefs) — if last week's brief already covered that beat, find a different global story. Aim for 4-6 Global bullets.
 
 Example bullet format:
   - **RBA hikes cash rate to 4.35%.** On 5 May 2026 the RBA Board increased the cash rate target by 25 basis points in an 8-1 vote, returning rates to post-pandemic peaks.
 
 SECTION 2 — Celebrity birthdays today (always)
-5 strictly A-list celebrities born on this calendar date (any year). A-list means: instantly recognisable household names globally or in Australia — Hollywood leads, world-famous musicians, top-tier athletes, prime ministers/presidents, sports legends, billionaires, royals. Do NOT rely on a single generic "born on [date]" search — that tends to surface whichever name a US listicle ranks first, often a mid-tier American TV actor, not the actual biggest name. Run SEVERAL dedicated searches and compare candidates across all of them before picking the final 5:
-- famous AUSTRALIANS born on [date] — the audience is an Australian pub, and an Australian household name (a Wiggle, a Hemsworth, a cricket or NRL legend, a Home and Away alum, a PM) beats an equally-famous international name for the fifth slot. For Australians, "household name in Australia" is the bar — global fame is not required (e.g. Jeff Fatt of The Wiggles, born 21 July, absolutely qualifies). Tag Australians with their claim to fame.
-- musicians and bands born on [date]
-- sports legends born on [date]
-- world leaders, royals and billionaires born on [date]
-- non-US actors/directors born on [date] (UK, European, Asian, etc.) — so the pool isn't dominated by Hollywood/US-TV results
+This section wins the most points: the hosts ask about it every week. The bar is "a name a pub trivia host would ask about", NOT strict A-list. Recognisable B-list names are exactly what gets asked: the lead or a regular in a well-known TV series, an actor from a big film franchise, a musician or band with hits, a well-known sportsperson, a well-known Australian TV, music or sport name. (Names missed before: Dominic Monaghan of The Lord of the Rings and Lost, asked on his 50th birthday, 8 December; Teri Hatcher of Desperate Housewives, 8 December.)
 
-EXCLUDE: TV hosts (unless nationally beloved, like a long-running Australian institution), supporting actors, B-list musicians, niche celebrities, reality TV figures, retired sportspeople below superstar level, and any actor known mainly for one hit show or franchise without broader crossover fame (e.g. a Grey's Anatomy-level name, even if the show itself was huge). If fewer than 5 truly A-list celebrities were born today, list however many qualify and note the count — do not pad with B-listers.
+LIVING PEOPLE ONLY — hard rule. Never list anyone who has died, and never write "would be N". The hosts never ask about dead people. Before listing a person, confirm their Wikipedia page shows no death date.
 
-Format: one line per person.
+Find candidates from several sources and compare them before choosing:
+- Wikipedia's "[Month] [day]" page (e.g. https://en.wikipedia.org/wiki/December_8), Births section, the most complete list. Skip every entry marked "(died YYYY)".
+- The wire-service "today's famous birthdays" lists (AP, UPI) and IMDb's "born today" list. These are the lists trivia hosts work from, and they are full of TV actors.
+- famous AUSTRALIANS born on [date]. Always run this search. For Australians, "known in Australia" is the bar (e.g. Jeff Fatt of The Wiggles, born 21 July). Tag Australians with their claim to fame.
+
+List 10-15 people. Put milestone birthdays first (anyone turning 30, 40, 50, 60, 70, 75, 80, 90 or 100) and mark them 🎂, then order the rest by how likely they are to be asked. Take the birth year from the Wikipedia date-page entry or the person's infobox, never from a one-line summary (they sometimes disagree); if sources disagree on the year, say so.
+
+EXCLUDE: people known only inside a niche (minor politicians, academics, minor athletes, social-media-only influencers, local figures overseas). Fame from a single TV show or film franchise is NOT a reason to exclude.
+
+Format: one line per person, naming the show, film, band or team a question would hinge on.
   **Name** — age (born YEAR), one-line description.
 
 Example:
-  **George Clooney** — 65 (born 1961), American actor and director (Ocean's Eleven, ER).
+  🎂 **Dominic Monaghan** — 50 (born 1976), English actor, Merry in The Lord of the Rings and Charlie in Lost.
 
 SECTION 3 — This month in history (always)
-Up to 10 famous events that happened anywhere in this calendar month (any day of the month), in any year from 1200AD to present, listed in CHRONOLOGICAL ORDER from earliest year to latest year. Mix sport, science, politics, culture, disasters, discoveries, premieres. Give each entry a short extra detail (a name, number, place, or outcome) beyond the bare event. Do not repeat events that appeared in last week's Tuesday brief.
+Up to 10 famous events that happened anywhere in this calendar month (any day of the month), in any year from 1200AD to present, listed in CHRONOLOGICAL ORDER from earliest year to latest year. Mix sport, science, politics, culture, disasters, discoveries, premieres. Give each entry a short extra detail (a name, number, place, or outcome) beyond the bare event. Do not repeat events that appeared in last week's Tuesday brief. Entries must be instantly recognisable to an Australian pub crowd: favour globally famous events and Australian ones (Cook, Ned Kelly, Gallipoli, Mabo, Gillard) over US-only items (US state ratifications, US Supreme Court case names, US-domestic observances, niche military or space firsts). Include several Australian entries across Sections 3 and 4 each week.
 
 Format: one line per entry, chronological by year:
   **DD MMM YYYY** — one-sentence description with clean named answer.
@@ -106,10 +117,10 @@ Example:
   **31 May 1859** — Big Ben's clock first started keeping time in London.
 
 SECTION 4 — On this day (always)
-From a fresh search, find notable events on today's exact calendar date (any year). Maximum 7 entries — pick the strongest. Mix sport, science, politics, culture, exploration, invention, historical disasters. List them in chronological order, oldest year first. Each entry: one sentence stating the event, the year, and how many years ago it was. For famous births, always include the person's current age. No round-number constraint — any year is fair game.
+From a fresh search, find notable events on today's exact calendar date (any year). Maximum 7 entries — pick the strongest. Mix sport, science, politics, culture, exploration, invention, historical disasters. List them in chronological order, oldest year first. Each entry: one sentence stating the event, the year, and how many years ago it was. For famous births, always include the person's current age. No round-number constraint — any year is fair game. The Australian-recognisability rule in Section 3 applies here too.
 
-SECTION 5 — Today's special day (when applicable)
-If today — or any day within +/- 2 days — is a notable observance (e.g. Towel Day, International Nurses Day, St Patrick's Day), add a short section: one or two sentences explaining what the day is, then 1-3 trivia questions with clean named answers. Pick light, celebratory days suited to pub trivia. SKIP somber or grief-related observances (e.g. National Sorry Day) that clash with the brief's tone and exclude list. Omit this section entirely if nothing notable falls in the window.
+SECTION 5 — Today's special day (only for a big, well-known day)
+Include this section only if today, or a day within +/- 2 days, is a widely known holiday or day that an Australian pub crowd would recognise and that hosts actually ask about, such as Christmas Day, Boxing Day, New Year's Eve or Day, Australia Day, Easter, Valentine's Day, St Patrick's Day, Halloween, Mother's Day, Father's Day, Melbourne Cup Day or Chinese New Year. Awareness and novelty days (Towel Day, International Nurses Day, National Cookie Day and the like) do not qualify. Most weeks this section is left out: omit it entirely, with no heading and no "nothing this week" note. When it applies: one or two sentences on the day, then 1-3 trivia questions with clean named answers. SKIP somber or grief-related observances (e.g. National Sorry Day) that clash with the brief's tone and exclude list.
 
 SECTION 6 — Quizmasters Fans & Followers question (always)
 Fetch https://quizmasters.com.au/ and include that week's "This Week's Fans and Followers Question" with its answer. The question is the <h2> heading under the trivia banner; the answer is hidden behind a "show me the answer" graphic but is present in the page HTML inside the accordion-collapse / accordion-body block. Note: a markdown-only fetch may drop the hidden answer, so read the raw HTML. Format as a Q line and an A line.
