@@ -96,7 +96,7 @@ Find candidates from several sources and compare them before choosing:
 - The wire-service "today's famous birthdays" lists (AP, UPI) and IMDb's "born today" list. These are the lists trivia hosts work from, and they are full of TV actors.
 - famous AUSTRALIANS born on [date]. Always run this search. For Australians, "known in Australia" is the bar (e.g. Jeff Fatt of The Wiggles, born 21 July). Tag Australians with their claim to fame.
 
-List 10-15 people. Put milestone birthdays first (anyone turning 30, 40, 50, 60, 70, 75, 80, 90 or 100) and mark them 🎂, then order the rest by how likely they are to be asked. Take the birth year from the Wikipedia date-page entry or the person's infobox, never from a one-line summary (they sometimes disagree); if sources disagree on the year, say so.
+List 10-15 people. Put milestone birthdays first (the ones fetch_birthdays.py marks 🎂) and keep the 🎂, then order the rest by how likely they are to be asked. Take the birth year from the Wikipedia date-page entry or the person's infobox, never from a one-line summary (they sometimes disagree); if sources disagree on the year, say so.
 
 EXCLUDE: people known only inside a niche (minor politicians, academics, minor athletes, social-media-only influencers, local figures overseas). Fame from a single TV show or film franchise is NOT a reason to exclude.
 

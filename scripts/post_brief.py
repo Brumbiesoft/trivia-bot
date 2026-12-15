@@ -29,15 +29,15 @@ import requests
 import config
 import wiki
 
-SYDNEY = ZoneInfo("Australia/Sydney")
 CFG = config.load()
+TZ = ZoneInfo(CFG.get("general", "timezone"))
 DISCORD_MAX_CHARS = CFG.getint("discord", "max_chars")
 WIKI_TAG = re.compile(r"\s*\{wiki:([^}]+)\}\s*$")
-CARD_LINE = re.compile(r"^(?P<pre>.*?)\*\*(?P<name>[^*]+)\*\*\s*(?:[—–-]\s*)?(?P<rest>.*)$")
+CARD_LINE = re.compile(r"^(?:[-*•]\s+)?(?P<pre>.*?)\*\*(?P<name>[^*]+)\*\*\s*(?:[—–-]\s*)?(?P<rest>.*)$")
 
 TARGETS = {
-    "daily": ("DISCORD_WEBHOOK_DAILY", "Daily intake"),
-    "weekly": ("DISCORD_WEBHOOK_WEEKLY", "Trivia brief"),
+    "daily": ("DISCORD_WEBHOOK_DAILY", CFG.get("discord", "label_daily")),
+    "weekly": ("DISCORD_WEBHOOK_WEEKLY", CFG.get("discord", "label_weekly")),
 }
 
 
@@ -139,7 +139,7 @@ def main() -> None:
     if not brief:
         sys.exit("no brief content provided (file or stdin was empty)")
 
-    now = datetime.now(SYDNEY)
+    now = datetime.now(TZ)
     header = f"**{label} — {now:%a %d %b}**\n\n"
     msgs = build_messages(header + brief)
     if dry_run:

@@ -11,7 +11,7 @@ Each line ends with a {wiki:Title} tag. Copy it onto the end of the matching
 Section 2 line in the brief: post_brief.py turns tagged lines into photo cards.
 
 Usage:
-    fetch_birthdays.py [YYYY-MM-DD]   # default: today in Sydney
+    fetch_birthdays.py [YYYY-MM-DD]   # default: today in config.ini's time zone
 """
 import re
 import sys
@@ -20,8 +20,6 @@ from zoneinfo import ZoneInfo
 
 import config
 import wiki
-
-SYDNEY = ZoneInfo("Australia/Sydney")
 
 REF = re.compile(r"<ref[^>/]*/>|<ref[^>]*>.*?</ref>", re.S)
 TEMPLATE = re.compile(r"\{\{[^{}]*\}\}")
@@ -62,9 +60,9 @@ def births(wikitext: str) -> list[dict]:
 
 
 def main() -> None:
-    day = (datetime.strptime(sys.argv[1], "%Y-%m-%d").date()
-           if len(sys.argv) > 1 else datetime.now(SYDNEY).date())
     cfg = config.load()
+    day = (datetime.strptime(sys.argv[1], "%Y-%m-%d").date()
+           if len(sys.argv) > 1 else datetime.now(ZoneInfo(cfg.get("general", "timezone"))).date())
     milestones = set(config.int_list(cfg, "birthdays", "milestone_ages"))
     cake = cfg.get("birthdays", "milestone_marker")
     aus = cfg.get("birthdays", "australian_marker")

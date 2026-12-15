@@ -95,7 +95,7 @@ Every tunable (URLs, limits, timeouts, counts, ages, switches) belongs in
 `scripts/config.ini`, with a comment saying what it is, read through
 `scripts/config.py`. Secrets stay in `.env`. New code must follow this. Older
 values still hard-coded, to move when those files are next touched:
-`post_brief.py` (Sydney timezone, channel labels), `fetch_au_news.py` (feed list,
+`fetch_au_news.py` (feed list,
 user agent, default per-feed count), `fetch_intakes.py` (default limit 20), and
 the #trivia-report channel id in `.claude/commands/tuesday.md`.
 
