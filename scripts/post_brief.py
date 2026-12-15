@@ -2,15 +2,23 @@
 """Post a Claude-generated trivia brief to Discord.
 
 Usage:
-    post_brief.py daily  [brief_file]   # -> #daily-trivia
-    post_brief.py weekly [brief_file]   # -> #trivia-report
+    post_brief.py daily  [brief_file] [--dry-run]   # -> #daily-trivia
+    post_brief.py weekly [brief_file] [--dry-run]   # -> #trivia-report
 
 Reads the brief from brief_file if given, otherwise from stdin. Claude Code does
 the web research and writes the brief (following scripts/prompts/*.txt); this
 script just prepends the dated header, chunks the text under Discord's message
 limit, and posts it via the channel webhook in .env.
+
+Photo cards: a line ending in a {wiki:Title} tag (Section 2 birthdays) is posted
+as a Discord card with that person's Wikipedia photo, in its place in the brief.
+Consecutive tagged lines share messages. If Discord rejects a card message, its
+lines are posted as plain text instead, so no name is lost. --dry-run prints the
+messages as JSON and posts nothing.
 """
+import json
 import os
+import re
 import sys
 from datetime import datetime
 from pathlib import Path
@@ -18,8 +26,14 @@ from zoneinfo import ZoneInfo
 
 import requests
 
+import config
+import wiki
+
 SYDNEY = ZoneInfo("Australia/Sydney")
-DISCORD_MAX_CHARS = 1900  # headroom under Discord's 2000 limit
+CFG = config.load()
+DISCORD_MAX_CHARS = CFG.getint("discord", "max_chars")
+WIKI_TAG = re.compile(r"\s*\{wiki:([^}]+)\}\s*$")
+CARD_LINE = re.compile(r"^(?P<pre>.*?)\*\*(?P<name>[^*]+)\*\*\s*(?:[—–-]\s*)?(?P<rest>.*)$")
 
 TARGETS = {
     "daily": ("DISCORD_WEBHOOK_DAILY", "Daily intake"),
@@ -53,27 +67,98 @@ def split_for_discord(text: str, limit: int = DISCORD_MAX_CHARS) -> list[str]:
     return chunks
 
 
+def segments(text: str) -> list[tuple[str, list[str]]]:
+    """Split the brief into ("text", lines) and ("cards", tagged lines) runs, in order."""
+    out: list[tuple[str, list[str]]] = []
+    for line in text.splitlines():
+        kind = "cards" if WIKI_TAG.search(line) else "text"
+        if kind == "cards" and not line.strip():
+            kind = "text"
+        if out and out[-1][0] == kind:
+            out[-1][1].append(line)
+        else:
+            out.append((kind, [line]))
+    return out
+
+
+def card(line: str, info: dict | None) -> dict:
+    title = WIKI_TAG.search(line).group(1).strip()
+    bare = WIKI_TAG.sub("", line).strip()
+    m = CARD_LINE.match(bare)
+    name = (m.group("pre") + m.group("name")).strip() if m else bare
+    embed = {
+        "title": name[:256],
+        "description": (m.group("rest").strip() if m else "")[:4096],
+        "color": CFG.getint("discord", "card_colour"),
+    }
+    if info and not info.get("missing"):
+        embed["url"] = CFG.get("wikipedia", "page_url") + info["title"].replace(" ", "_")
+    if info and info.get("photo"):
+        embed[CFG.get("discord", "photo_style")] = {"url": info["photo"]}
+    return embed
+
+
+def build_messages(text: str) -> list[dict]:
+    """Return the messages to post, in order: {"payload": ..., "fallback": [...]}."""
+    segs = segments(text)
+    titles = [WIKI_TAG.search(l).group(1).strip() for kind, ls in segs if kind == "cards" for l in ls]
+    try:
+        info = wiki.page_info(CFG, titles, views=False) if titles else {}
+    except requests.RequestException as e:
+        print(f"photo lookup failed ({e}); cards will have no photos")
+        info = {}
+    per_msg = CFG.getint("discord", "max_embeds_per_message")
+    msgs: list[dict] = []
+    for kind, lines in segs:
+        if kind == "text":
+            for chunk in split_for_discord("\n".join(lines).strip()):
+                if chunk:
+                    msgs.append({"payload": {"content": chunk}, "fallback": None})
+            continue
+        for i in range(0, len(lines), per_msg):
+            batch = lines[i:i + per_msg]
+            embeds = [card(l, info.get(WIKI_TAG.search(l).group(1).strip())) for l in batch]
+            fallback = split_for_discord("\n".join(WIKI_TAG.sub("", l) for l in batch))
+            msgs.append({"payload": {"embeds": embeds}, "fallback": fallback})
+    return msgs
+
+
 def main() -> None:
-    if len(sys.argv) < 2 or sys.argv[1] not in TARGETS:
-        sys.exit("usage: post_brief.py {daily|weekly} [brief_file]")
-    env_key, label = TARGETS[sys.argv[1]]
+    args = [a for a in sys.argv[1:] if a != "--dry-run"]
+    dry_run = len(args) != len(sys.argv) - 1
+    if not args or args[0] not in TARGETS:
+        sys.exit("usage: post_brief.py {daily|weekly} [brief_file] [--dry-run]")
+    env_key, label = TARGETS[args[0]]
 
     load_env(Path(__file__).resolve().parent.parent / ".env")
     webhook = os.environ.get(env_key)
-    if not webhook:
+    if not webhook and not dry_run:
         sys.exit(f"{env_key} not set (check .env)")
 
-    brief = (Path(sys.argv[2]).read_text() if len(sys.argv) > 2 else sys.stdin.read()).strip()
+    brief = (Path(args[1]).read_text() if len(args) > 1 else sys.stdin.read()).strip()
     if not brief:
         sys.exit("no brief content provided (file or stdin was empty)")
 
     now = datetime.now(SYDNEY)
     header = f"**{label} — {now:%a %d %b}**\n\n"
-    chunks = split_for_discord(header + brief)
-    for i, chunk in enumerate(chunks, 1):
-        r = requests.post(webhook, json={"content": chunk}, timeout=30)
-        r.raise_for_status()
-        print(f"chunk {i}/{len(chunks)} -> HTTP {r.status_code}")
+    msgs = build_messages(header + brief)
+    if dry_run:
+        print(json.dumps([m["payload"] for m in msgs], indent=2, ensure_ascii=False))
+        print(f"Dry run: {len(msgs)} messages, nothing posted.")
+        return
+
+    timeout = CFG.getint("discord", "timeout_seconds")
+    for i, m in enumerate(msgs, 1):
+        r = requests.post(webhook, json=m["payload"], timeout=timeout)
+        if r.ok or not m["fallback"]:
+            r.raise_for_status()
+            print(f"chunk {i}/{len(msgs)} -> HTTP {r.status_code}")
+            continue
+        print(f"chunk {i}/{len(msgs)} -> cards rejected (HTTP {r.status_code}); posting as text")
+        for text in m["fallback"]:
+            r = requests.post(webhook, json={"content": text}, timeout=timeout)
+            r.raise_for_status()
+            print(f"chunk {i}/{len(msgs)} text -> HTTP {r.status_code}")
     print("Posted.")
 
 

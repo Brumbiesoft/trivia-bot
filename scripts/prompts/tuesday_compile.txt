@@ -92,7 +92,7 @@ This section wins the most points: the hosts ask about it every week. The bar is
 LIVING PEOPLE ONLY — hard rule. Never list anyone who has died, and never write "would be N". The hosts never ask about dead people. Before listing a person, confirm their Wikipedia page shows no death date.
 
 Find candidates from several sources and compare them before choosing:
-- Wikipedia's "[Month] [day]" page (e.g. https://en.wikipedia.org/wiki/December_8), Births section, the most complete list. Skip every entry marked "(died YYYY)".
+- Run `python3 scripts/fetch_birthdays.py` FIRST. It reads the Births list on Wikipedia's date page (the most complete list), drops anyone marked died or not in Wikipedia's living-people category, and prints the rest ranked by page views, with milestone birthdays and Australians listed separately. Each line ends with a {wiki:Title} tag and flags any birth-year disagreement.
 - The wire-service "today's famous birthdays" lists (AP, UPI) and IMDb's "born today" list. These are the lists trivia hosts work from, and they are full of TV actors.
 - famous AUSTRALIANS born on [date]. Always run this search. For Australians, "known in Australia" is the bar (e.g. Jeff Fatt of The Wiggles, born 21 July). Tag Australians with their claim to fame.
 
@@ -100,11 +100,11 @@ List 10-15 people. Put milestone birthdays first (anyone turning 30, 40, 50, 60,
 
 EXCLUDE: people known only inside a niche (minor politicians, academics, minor athletes, social-media-only influencers, local figures overseas). Fame from a single TV show or film franchise is NOT a reason to exclude.
 
-Format: one line per person, naming the show, film, band or team a question would hinge on.
-  **Name** — age (born YEAR), one-line description.
+Format: one line per person, naming the show, film, band or team a question would hinge on, ending with the person's {wiki:Title} tag from fetch_birthdays.py (for anyone not in its list, use the exact Wikipedia page title). The post script turns each tagged line into a card with the person's photo, so keep the tag on every Section 2 line and on no other line.
+  **Name** — age (born YEAR), one-line description. {wiki:Page_Title}
 
 Example:
-  🎂 **Dominic Monaghan** — 50 (born 1976), English actor, Merry in The Lord of the Rings and Charlie in Lost.
+  🎂 **Dominic Monaghan** — 50 (born 1976), English actor, Merry in The Lord of the Rings and Charlie in Lost. {wiki:Dominic_Monaghan}
 
 SECTION 3 — This month in history (always)
 Up to 10 famous events that happened anywhere in this calendar month (any day of the month), in any year from 1200AD to present, listed in CHRONOLOGICAL ORDER from earliest year to latest year. Mix sport, science, politics, culture, disasters, discoveries, premieres. Give each entry a short extra detail (a name, number, place, or outcome) beyond the bare event. Do not repeat events that appeared in last week's Tuesday brief. Entries must be instantly recognisable to an Australian pub crowd: favour globally famous events and Australian ones (Cook, Ned Kelly, Gallipoli, Mabo, Gillard) over US-only items (US state ratifications, US Supreme Court case names, US-domestic observances, niche military or space firsts). Include several Australian entries across Sections 3 and 4 each week.

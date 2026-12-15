@@ -71,7 +71,12 @@ fetch and post.
 └── tuesday.md             # /tuesday — compile + post the weekly brief
 .claude/settings.json      # allows fetch_au_news.py to run without a prompt
 scripts/
-├── post_brief.py          # posts a Claude-written brief to Discord (daily|weekly)
+├── post_brief.py          # posts a Claude-written brief to Discord (daily|weekly);
+│                          # lines ending {wiki:Title} become photo cards
+├── fetch_birthdays.py     # living people born today, ranked (Tuesday Section 2)
+├── wiki.py                # Wikipedia API helpers (births list, views, photos)
+├── config.ini             # the ONE config file: every tunable, with a note
+├── config.py              # reads config.ini
 ├── fetch_intakes.py       # prints the week's #daily-trivia intakes (Tuesday input)
 ├── fetch_au_news.py       # AU news headlines via RSS (the WebSearch crawler is
 │                          # blocked from the big AU domains; this reaches them)
@@ -83,6 +88,16 @@ tuesday.sh                 # wrapper: load .env, post_brief.py weekly
 .env                       # secrets (gitignored)
 .env.example               # template showing which secrets are needed
 ```
+
+## Configuration: no hard-coded values
+
+Every tunable (URLs, limits, timeouts, counts, ages, switches) belongs in
+`scripts/config.ini`, with a comment saying what it is, read through
+`scripts/config.py`. Secrets stay in `.env`. New code must follow this. Older
+values still hard-coded, to move when those files are next touched:
+`post_brief.py` (Sydney timezone, channel labels), `fetch_au_news.py` (feed list,
+user agent, default per-feed count), `fetch_intakes.py` (default limit 20), and
+the #trivia-report channel id in `.claude/commands/tuesday.md`.
 
 ## Output format and tone — what "good" looks like
 

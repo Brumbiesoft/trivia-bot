@@ -17,7 +17,9 @@ Workflow:
          "https://discord.com/api/v10/channels/1501358120725909504/messages?limit=30"
 3. Read the spec at `scripts/prompts/tuesday_compile.txt` and follow it exactly.
    Substitute today's date for [DATE] and the fetched intakes for [INTAKES]. Do a
-   fresh web sweep, and generate Section 4 (on this day) and Section 6
+   fresh web sweep. For Section 2 (birthdays, the top-scoring section) run
+   `python3 scripts/fetch_birthdays.py` first and keep each chosen line's
+   {wiki:Title} tag (it becomes a photo card). Generate Section 4 (on this day) and Section 6
    (Quizmasters Fans & Followers, from the raw HTML at quizmasters.com.au) fresh.
    The sweep is the MAIN source of fresh material (intakes are often days old), so:
    - Run BOTH anchor searches (verify known events) AND broad discovery searches
