@@ -22,6 +22,7 @@ import re
 import sys
 from datetime import datetime
 from pathlib import Path
+from urllib.parse import quote
 from zoneinfo import ZoneInfo
 
 import requests
@@ -92,7 +93,8 @@ def card(line: str, info: dict | None) -> dict:
         "color": CFG.getint("discord", "card_colour"),
     }
     if info and not info.get("missing"):
-        embed["url"] = CFG.get("wikipedia", "page_url") + info["title"].replace(" ", "_")
+        # Percent-encode the title: Discord can reject a card whose url holds accented letters.
+        embed["url"] = CFG.get("wikipedia", "page_url") + quote(info["title"].replace(" ", "_"))
     if info and info.get("photo"):
         embed[CFG.get("discord", "photo_style")] = {"url": info["photo"]}
     return embed
